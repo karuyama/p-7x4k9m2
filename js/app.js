@@ -83,10 +83,7 @@
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     $("btn-lang").textContent = lang === "ar" ? "EN" : "AR";
 
-    document.title =
-      lang === "ar"
-        ? "أنيماي — مولد صور الأنمي بالذكاء الاصطناعي مجاناً بدون حساب"
-        : "AnimAI — Free AI Anime Image Generator (No Account)";
+    document.title = lang === "ar" ? "مساحة عمل" : "Workspace";
 
     const navEl = document.querySelector(".mode-nav");
     if (navEl) navEl.setAttribute("aria-label", lang === "ar" ? "الأقسام الرئيسية" : "Main navigation");

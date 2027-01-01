@@ -6,7 +6,7 @@
 
 const HORDE_API = "https://aihorde.net/api/v2";
 const HORDE_ANON_KEY = "0000000000";
-const CLIENT_AGENT = "AnimAI-Studio:1.0:https://github.com/karuyama/Aigener";
+const CLIENT_AGENT = "PersonalWebApp:1.0:anonymous";
 const POLLINATIONS_COOLDOWN_MS = 46000;
 
 function getHordeKey() {
