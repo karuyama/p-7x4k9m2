@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أنيماي — مولد صور الأنمي بالذكاء الاصطناعي مجاناً بدون حساب</title>
+  <meta name="description" content="موقع مجاني بدون حساب لتوليد صور الأنمي بالذكاء الاصطناعي وتحويل الصور إلى أنمي بأسلوب Perchance مع قوالب جاهزة ووصف عشوائي ومعرض محلي." />
+  <meta name="theme-color" content="#f7f4ef" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23cf3447'/%3E%3Cpath d='M32 14c4.5 9 10 13 18 18-8 5-13.5 9-18 18-4.5-9-10-13-18-18 8-5 13.5-9 18-18z' fill='%23fffaf5'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23cf3447'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" id="brand-link" aria-label="AnimAI Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="24" height="24" fill="none">
+            <path d="M18 4.5C21.2 11.4 24.6 14.8 31.5 18C24.6 21.2 21.2 24.6 18 31.5C14.8 24.6 11.4 21.2 4.5 18C11.4 14.8 14.8 11.4 18 4.5Z" fill="currentColor" />
+            <circle cx="18" cy="18" r="3.2" fill="var(--surface)" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong data-i18n="brandName">أنيماي</strong>
+          <small data-i18n="brandTag">مجاني • بدون حساب</small>
+        </span>
+      </a>
+
+      <nav class="mode-nav" aria-label="الأقسام الرئيسية">
+        <button type="button" class="nav-tab is-active" data-view="txt2img" id="tab-txt2img">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+          <span data-i18n="navGenerate">توليد أنمي</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="img2img" id="tab-img2img">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-4.5-4.5L7 20"/></svg>
+          <span data-i18n="navImg2Img">صورة → أنمي</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="gallery" id="tab-gallery">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span data-i18n="navGallery">المعرض</span>
+          <span class="nav-count" id="gallery-count">0</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btn-settings" title="إعدادات المفتاح الاختياري" aria-label="إعدادات">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+        </button>
+        <button type="button" class="icon-btn lang-btn" id="btn-lang" aria-label="تبديل اللغة">EN</button>
+        <button type="button" class="icon-btn" id="btn-theme" title="تبديل الوضع الليلي" aria-label="تبديل المظهر">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page-shell">
+    <!-- Studio View (txt2img & img2img share the workspace) -->
+    <section id="studio-view" class="studio-view">
+      <div class="studio-intro">
+        <h1 data-i18n="heroTitle">استوديو توليد صور الأنمي بالذكاء الاصطناعي</h1>
+        <p data-i18n="heroSubtitle">اكتب وصفاً أو استخدم الأزرار الجاهزة والوصف العشوائي مثل Perchance — مجاناً بالكامل وبدون تسجيل حساب.</p>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- Controls Column -->
+        <aside class="controls-panel" aria-label="إعدادات التوليد">
+          <!-- Image-to-Image Dropzone (shown only in img2img mode) -->
+          <div class="control-block hidden" id="img2img-block">
+            <div class="block-head">
+              <label class="block-label" for="source-file-input" data-i18n="sourceImageLabel">الصورة الأصلية (للتحويل إلى أنمي)</label>
+              <button type="button" class="text-btn hidden" id="btn-clear-source" data-i18n="clearBtn">مسح</button>
+            </div>
+
+            <input type="file" id="source-file-input" accept="image/*" hidden />
+            <div class="upload-zone" id="upload-zone" tabindex="0" role="button" aria-label="رفع صورة">
+              <div class="upload-placeholder" id="upload-placeholder">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span data-i18n="uploadHint">اسحب صورة هنا أو اضغط للاختيار (أو الصق Ctrl+V)</span>
+                <small data-i18n="uploadSub">تتم المعالجة محلياً في متصفحك قبل الإرسال</small>
+              </div>
+              <div class="upload-preview hidden" id="upload-preview">
+                <img id="source-preview-img" alt="معاينة الصورة المرفوعة" />
+                <span class="preview-meta" id="source-preview-meta"></span>
+              </div>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="denoising-slider" data-i18n="denoiseLabel">قوة التحويل إلى أنمي</label>
+                <span class="mono-val" id="denoising-value">0.55</span>
+              </div>
+              <input type="range" id="denoising-slider" min="0.25" max="0.85" step="0.05" value="0.55" />
+              <div class="slider-hints">
+                <span data-i18n="denoiseLow">قريب من الأصل</span>
+                <span data-i18n="denoiseHigh">أنمي أقوى</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prompt Block -->
+          <div class="control-block">
+            <div class="block-head">
+              <label class="block-label" for="prompt-input" data-i18n="promptLabel">وصف الصورة (Prompt)</label>
+              <div class="head-tools">
+                <button type="button" class="mini-btn" id="btn-random-prompt">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="8.5" cy="15.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/></svg>
+                  <span data-i18n="randomBtn">عشوائي</span>
+                </button>
+                <button type="button" class="mini-btn" id="btn-copy-prompt" title="نسخ الوصف">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <button type="button" class="mini-btn" id="btn-clear-prompt" title="مسح الوصف">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <textarea
+              id="prompt-input"
+              rows="4"
+              dir="auto"
+              placeholder="مثال: anime girl with silver hair under cherry blossom trees at sunset, cinematic lighting..."
+            ></textarea>
+
+            <div class="arabic-hint hidden" id="arabic-hint">
+              <span data-i18n="arabicHint">نماذج الأنمي تعطي نتائج أدق بالوصف الإنجليزي — يمكنك الضغط على الوسوم الجاهزة بالأسفل أو زر «عشوائي».</span>
+            </div>
+
+            <div class="prompt-footer">
+              <label class="toggle-line" for="toggle-enhance">
+                <input type="checkbox" id="toggle-enhance" checked />
+                <span data-i18n="enhanceLabel">تحسين الجودة تلقائياً</span>
+              </label>
+              <span class="char-counter" id="prompt-counter">0</span>
+            </div>
+          </div>
+
+          <!-- Negative Prompt (collapsible) -->
+          <details class="collapsible-block">
+            <summary class="collapsible-summary">
+              <span data-i18n="negativeLabel">ما تريد تجنبه (Negative Prompt)</span>
+              <svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="collapsible-body">
+              <textarea id="negative-input" rows="2" dir="ltr"></textarea>
+              <div class="negative-actions">
+                <button type="button" class="text-btn" id="btn-reset-negative" data-i18n="resetNegativeBtn">استعادة الافتراضي</button>
+              </div>
+            </div>
+          </details>
+
+          <!-- Style Presets -->
+          <div class="control-block">
+            <div class="block-head">
+              <span class="block-label" data-i18n="styleLabel">أسلوب الأنمي</span>
+              <span class="subtle-tag" id="selected-style-name"></span>
+            </div>
+            <div class="style-grid" id="style-grid" role="radiogroup" aria-label="أسلوب الأنمي"></div>
+          </div>
+
+          <!-- Perchance-style Quick Tag Builder -->
+          <div class="control-block">
+            <div class="block-head">
+              <span class="block-label" data-i18n="tagsLabel">منشئ الوسوم السريع</span>
+              <span class="subtle-tag" data-i18n="tagsSub">اضغط للإضافة أو الإزالة</span>
+            </div>
+            <div class="tag-tabs" id="tag-tabs" role="tablist"></div>
+            <div class="tag-chips" id="tag-chips"></div>
+          </div>
+
+          <!-- Engine & Model -->
+          <div class="control-block">
+            <div class="block-head">
+              <span class="block-label" data-i18n="engineLabel">محرك التوليد المجاني</span>
+            </div>
+            <div class="segmented" role="radiogroup" aria-label="محرك التوليد">
+              <button type="button" class="seg-btn is-active" data-engine="horde" id="engine-horde">
+                <strong>AI Horde</strong>
+                <small data-i18n="engineHordeSub">أفضل للأنمي • نماذج متعددة</small>
+              </button>
+              <button type="button" class="seg-btn" data-engine="pollinations" id="engine-pollinations">
+                <strong>Pollinations</strong>
+                <small data-i18n="enginePollSub">سريع • صورة / 45 ث</small>
+              </button>
+            </div>
+
+            <div class="model-row" id="model-row">
+              <div class="block-head compact">
+                <label class="mini-label" for="model-select" data-i18n="modelLabel">نموذج الأنمي (مباشر)</label>
+                <button type="button" class="text-btn" id="btn-refresh-models" data-i18n="refreshBtn">تحديث</button>
+              </div>
+              <select id="model-select" class="select-input" dir="ltr">
+                <option value="auto">Auto (Best Online Anime Model)</option>
+              </select>
+              <p class="helper-text" id="model-status"></p>
+            </div>
+
+            <div class="cooldown-note hidden" id="pollinations-note">
+              <span id="pollinations-note-text"></span>
+            </div>
+          </div>
+
+          <!-- Aspect Ratio & Batch Count -->
+          <div class="control-block split-row">
+            <div>
+              <span class="block-label" data-i18n="aspectLabel">المقاس والنسبة</span>
+              <div class="ratio-grid" id="ratio-grid" role="radiogroup" aria-label="أبعاد الصورة"></div>
+              <p class="helper-text" id="size-note"></p>
+            </div>
+            <div class="batch-col">
+              <span class="block-label" data-i18n="countLabel">عدد الصور</span>
+              <div class="count-grid" id="count-grid" role="radiogroup" aria-label="عدد الصور">
+                <button type="button" class="choice-pill is-active" data-count="1">1</button>
+                <button type="button" class="choice-pill" data-count="2">2</button>
+                <button type="button" class="choice-pill" data-count="4">4</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Advanced Settings -->
+          <details class="collapsible-block">
+            <summary class="collapsible-summary">
+              <span data-i18n="advancedLabel">إعدادات متقدمة (Seed, Steps, CFG)</span>
+              <svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="collapsible-body advanced-grid">
+              <div class="field-item">
+                <label class="mini-label" for="seed-input" data-i18n="seedLabel">البذرة (Seed)</label>
+                <div class="seed-wrap">
+                  <input type="text" id="seed-input" class="text-input" dir="ltr" placeholder="random" inputmode="numeric" />
+                  <button type="button" class="mini-btn" id="btn-random-seed" title="بذرة عشوائية" data-i18n="randomShort">عشوائي</button>
+                </div>
+              </div>
+              <div class="field-item">
+                <div class="slider-head">
+                  <label class="mini-label" for="steps-slider" data-i18n="stepsLabel">الخطوات (Steps)</label>
+                  <span class="mono-val" id="steps-value">24</span>
+                </div>
+                <input type="range" id="steps-slider" min="15" max="35" step="1" value="24" />
+              </div>
+              <div class="field-item">
+                <div class="slider-head">
+                  <label class="mini-label" for="cfg-slider" data-i18n="cfgLabel">الدقة (CFG Scale)</label>
+                  <span class="mono-val" id="cfg-value">7</span>
+                </div>
+                <input type="range" id="cfg-slider" min="3" max="14" step="0.5" value="7" />
+              </div>
+              <div class="field-item">
+                <label class="mini-label" for="sampler-select" data-i18n="samplerLabel">Sampler</label>
+                <select id="sampler-select" class="select-input" dir="ltr">
+                  <option value="k_euler_a">k_euler_a (Recommended)</option>
+                  <option value="k_dpmpp_2m">k_dpmpp_2m</option>
+                  <option value="k_dpmpp_2s_a">k_dpmpp_2s_a</option>
+                  <option value="k_euler">k_euler</option>
+                  <option value="DDIM">DDIM</option>
+                </select>
+              </div>
+            </div>
+          </details>
+
+          <!-- Submit Actions -->
+          <div class="submit-bar">
+            <button type="button" class="primary-btn" id="btn-generate">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+              <span data-i18n="generateBtn">توليد الصور</span>
+            </button>
+            <button type="button" class="cancel-btn hidden" id="btn-cancel" data-i18n="cancelBtn">إلغاء</button>
+          </div>
+          <p class="privacy-note" data-i18n="privacyNote">يعمل بدون حساب • الصور تُحفظ محلياً في متصفحك فقط.</p>
+        </aside>
+
+        <!-- Output & Inspiration Canvas -->
+        <section class="results-panel" aria-live="polite">
+          <!-- Status Banner (during generation) -->
+          <div class="status-card hidden" id="status-card">
+            <div class="status-top">
+              <div class="status-title-wrap">
+                <span class="spinner" aria-hidden="true"></span>
+                <strong id="status-heading" data-i18n="statusPreparing">جاري إرسال الطلب...</strong>
+              </div>
+              <span class="mono-val" id="status-elapsed">0s</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill" style="width: 8%"></div>
+            </div>
+            <div class="status-meta" id="status-meta"></div>
+          </div>
+
+          <!-- Error Banner -->
+          <div class="error-card hidden" id="error-card" role="alert">
+            <div class="error-text">
+              <strong id="error-title" data-i18n="errorTitle">تعذّر إكمال التوليد</strong>
+              <p id="error-message"></p>
+            </div>
+            <div class="error-actions">
+              <button type="button" class="mini-btn" id="btn-switch-engine" data-i18n="switchEngineBtn">جرّب المحرك الآخر</button>
+              <button type="button" class="mini-btn" id="btn-dismiss-error" data-i18n="dismissBtn">إغلاق</button>
+            </div>
+          </div>
+
+          <!-- Active Results Grid -->
+          <div class="results-section hidden" id="results-section">
+            <div class="section-head">
+              <h2 data-i18n="resultsHeading">النتائج المولّدة</h2>
+              <div class="section-actions">
+                <button type="button" class="mini-btn" id="btn-open-gallery" data-i18n="viewAllGalleryBtn">عرض المعرض الكامل</button>
+              </div>
+            </div>
+            <div class="results-grid" id="results-grid"></div>
+          </div>
+
+          <!-- Empty State + Inspiration Examples -->
+          <div class="inspiration-section" id="inspiration-section">
+            <div class="empty-hero" id="empty-hero">
+              <div class="empty-ink-mark" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="38" height="38" fill="none">
+                  <path d="M32 8c6 13 13 19 24 24-11 5-18 11-24 24-6-13-13-19-24-24 11-5 18-11 24-24z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                  <circle cx="32" cy="32" r="5" fill="currentColor"/>
+                </svg>
+              </div>
+              <h2 data-i18n="emptyTitle">لوحتك جاهزة للإبداع</h2>
+              <p data-i18n="emptyBody">اكتب وصفاً أو اختر مثالاً من الأسفل لتعبئة الوصف والأسلوب مباشرة، ثم اضغط «توليد الصور».</p>
+            </div>
+
+            <div class="section-head">
+              <h3 data-i18n="examplesHeading">أمثلة ملهمة — اضغط لتجربة الوصف</h3>
+            </div>
+            <div class="examples-grid" id="examples-grid"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Local Gallery View -->
+    <section id="gallery-view" class="gallery-view hidden">
+      <div class="gallery-head">
+        <div>
+          <h2 data-i18n="galleryTitle">المعرض المحلي</h2>
+          <p data-i18n="gallerySubtitle">كل الصور التي تولّدها تُحفظ في متصفحك على هذا الجهاز فقط (بدون حساب ولا خادم).</p>
+        </div>
+        <div class="gallery-toolbar">
+          <input type="search" id="gallery-search" class="text-input search-input" placeholder="ابحث في الوصف أو النموذج..." />
+          <button type="button" class="mini-btn danger-btn" id="btn-clear-gallery" data-i18n="clearGalleryBtn">حذف الكل</button>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid"></div>
+
+      <div class="gallery-empty hidden" id="gallery-empty">
+        <p data-i18n="galleryEmptyText">المعرض فارغ حالياً. ولّد أول صورة أنمي لك وستظهر هنا تلقائياً!</p>
+        <button type="button" class="primary-btn inline-btn" id="btn-back-to-studio" data-i18n="goGenerateBtn">ابدأ التوليد</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p data-i18n="footerNote">
+        يعمل مجاناً عبر <strong>AI Horde</strong> (شبكة مجتمعية مفتوحة المصدر) و <strong>Pollinations</strong>. لا يتطلب أي حساب أو اشتراك.
+      </p>
+      <div class="footer-links">
+        <button type="button" class="text-btn" id="btn-footer-settings" data-i18n="footerKeyLink">إضافة مفتاح AI Horde اختياري لسرعة أعلى</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Image Preview Lightbox -->
+  <div class="modal-backdrop hidden" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="معاينة الصورة">
+    <div class="lightbox-card">
+      <button type="button" class="modal-close" id="lightbox-close" aria-label="إغلاق">×</button>
+      <div class="lightbox-media">
+        <img id="lightbox-img" alt="معاينة الصورة المولدة" />
+      </div>
+      <div class="lightbox-info">
+        <div class="lightbox-meta-row" id="lightbox-meta"></div>
+        <div class="lightbox-prompt-box">
+          <span class="mini-label" data-i18n="promptLabel">الوصف (Prompt)</span>
+          <p id="lightbox-prompt" dir="ltr"></p>
+        </div>
+        <div class="lightbox-prompt-box hidden" id="lightbox-neg-wrap">
+          <span class="mini-label" data-i18n="negativeLabel">Negative Prompt</span>
+          <p id="lightbox-negative" dir="ltr"></p>
+        </div>
+        <div class="lightbox-actions">
+          <button type="button" class="primary-btn" id="lb-download" data-i18n="downloadBtn">تحميل الصورة</button>
+          <button type="button" class="secondary-btn" id="lb-remix" data-i18n="reuseBtn">إعادة استخدام الإعدادات</button>
+          <button type="button" class="secondary-btn" id="lb-copy" data-i18n="copyPromptBtn">نسخ الوصف</button>
+          <button type="button" class="mini-btn danger-btn hidden" id="lb-delete" data-i18n="deleteBtn">حذف</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional Settings Modal -->
+  <div class="modal-backdrop hidden" id="settings-modal" role="dialog" aria-modal="true" aria-label="إعدادات متقدمة">
+    <div class="dialog-card">
+      <button type="button" class="modal-close" id="settings-close" aria-label="إغلاق">×</button>
+      <h2 data-i18n="settingsTitle">إعدادات اختيارية</h2>
+      <p class="dialog-desc" data-i18n="settingsDesc">
+        الموقع يعمل مجاناً وبدون أي مفتاح عبر المفتاح المجهول. إذا كنت تريد أولوية أسرع ودقة أعلى من 576×576 في AI Horde، يمكنك وضع مفتاحك المجاني هنا (يُحفظ في متصفحك فقط).
+      </p>
+      <div class="field-item">
+        <label class="mini-label" for="horde-key-input" data-i18n="hordeKeyLabel">مفتاح AI Horde API (اختياري)</label>
+        <input type="password" id="horde-key-input" class="text-input" dir="ltr" placeholder="0000000000 (Anonymous default)" autocomplete="off" />
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="primary-btn" id="btn-save-settings" data-i18n="saveBtn">حفظ</button>
+        <button type="button" class="secondary-btn" id="btn-clear-key" data-i18n="resetAnonBtn">العودة للوضع المجهول</button>
+      </div>
+      <p class="helper-text" data-i18n="hordeLimitsInfo">
+        الوضع المجهول في AI Horde يدعم دقة حتى 576×576، وتختلف مدة الانتظار حسب عدد المتطوعين المتاحين حالياً.
+      </p>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Dialog -->
+  <div class="modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true" aria-label="تأكيد">
+    <div class="dialog-card compact-dialog">
+      <h2 id="confirm-title">تأكيد</h2>
+      <p class="dialog-desc" id="confirm-message"></p>
+      <div class="dialog-actions">
+        <button type="button" class="primary-btn danger-fill" id="confirm-ok" data-i18n="confirmBtn">تأكيد</button>
+        <button type="button" class="secondary-btn" id="confirm-cancel" data-i18n="cancelBtn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <script src="js/presets.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/engines.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
